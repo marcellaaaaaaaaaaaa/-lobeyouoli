@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İyi Ki Doğdun Sevgilim!</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            color: #333;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 25px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 0.6s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 { color: #d81b60; font-size: 26px; margin-bottom: 15px; }
+        p { font-size: 17px; line-height: 1.6; color: #444; }
+        .lyrics {
+            font-style: italic;
+            font-size: 14px;
+            color: #777;
+            background: #fff0f5;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border-left: 4px solid #d81b60;
+        }
+        button, .music-btn {
+            background-color: #d81b60;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: transform 0.2s, background-color 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
+        }
+        button:hover, .music-btn:hover { background-color: #ad1457; transform: scale(1.05); }
+        .music-btn { background-color: #ff0000; box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3); }
+        .hidden { display: none; }
+        #noBtn { position: relative; background-color: #757575; box-shadow: none; }
+        .gift-box {
+            font-size: 70px;
+            cursor: pointer;
+            display: inline-block;
+            transition: transform 0.3s;
+            margin: 15px 0;
+            animation: bounce 1.5s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .heart {
+            position: fixed;
+            color: #e91e63;
+            font-size: 22px;
+            animation: floatUp 4s linear forwards;
+            z-index: 1;
+            pointer-events: none;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(1); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="step1">
+        <h1>İyi Ki Doğdun Sevgilim! 🎉</h1>
+        <p>Sana küçük bir doğum günü sürprizim var. Hazır mısın?</p>
+        <button onclick="nextStep(2)">Evet, Hazırım! ❤️</button>
+    </div>
+
+    <div class="card hidden" id="step2">
+        <h1>Küçük Bir Soru 🤔</h1>
+        <p>Dünyadaki en şanslı insan sence kim?</p>
+        <button onclick="nextStep(3)">Tabii ki Sen! 😍</button>
+        <button id="noBtn" ontouchstart="moveButton()" onmouseover="moveButton()" onclick="moveButton()">Bilmem ki 🤷‍♂️</button>
+    </div>
+
+    <div class="card hidden" id="step3">
+        <h1>Doğru Cevap! 🥳</h1>
+        <p>Şimdi hediyeni açmak için aşağıdaki kutuya dokun!</p>
+        <div class="gift-box" onclick="openGift()">🎁</div>
+    </div>
+
+    <div class="card hidden" id="step4">
+        <h1>İyi Ki Doğdun Her Şeyim 💖</h1>
+        <p><strong>Seni çok seviyorum, iyi ki varsın her şeyim!</strong></p>
+        <div class="lyrics">
+            "Benim canım, diğer yarım, kırk bin kere maşallah..."
+        </div>
+        <a href="https://youtu.be/ImnV6Yp9QVE?si=hd3xqPSwfcqzSl9h" target="_blank" class="music-btn">🎵 Şarkımızı Dinle</a>
+        <br>
+        <button onclick="createHearts()">Kalp Yağdır ✨</button>
+    </div>
+
+    <script>
+        function nextStep(step) {
+            document.querySelectorAll('.card').forEach(card => card.classList.add('hidden'));
+            document.getElementById('step' + step).classList.remove('hidden');
+            if(step === 4) createHearts();
+        }
+
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * 160 - 80;
+            const y = Math.random() * 160 - 80;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        function openGift() {
+            nextStep(4);
+            setInterval(createHearts, 350);
+        }
+
+        function createHearts() {
+            for(let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    document.body.appendChild(heart);
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 100);
+            }
+        }
+    </script>
+</body>
+</html>
